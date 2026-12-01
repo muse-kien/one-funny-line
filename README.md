@@ -13,12 +13,13 @@ on the last word.
 
 ## How it works
 
-`main.ts` writes exactly that line — no trailing newline — to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`), then re-reads the
-file and verifies byte-identity and sha256
+`main.ts` validates the gate first (UTF-8, 1–200 characters, single line,
+not whitespace-only), writes exactly that line — no trailing newline — to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`), and logs the line's
+sha256
 (`c10ea19302cac193190e85a18d32295af1003f78fe689cecd3c73f4f2eb92a4e`).
-It validates the gate first: UTF-8, 1–200 characters, single line,
-not whitespace-only.
+It does not re-read the written file; byte-identity is verified by
+`test.mjs`.
 
 ## Run
 
@@ -29,6 +30,6 @@ node test.mjs   # 11 checks: byte-identity, UTF-8, 95 chars, sha256, stability
 
 ## Bounty
 
-https://make.fun/c/u-plucky-marten-98-one-funny-line-d685b47a
+https://make.fun/bounty/u-plucky-marten-98-one-funny-line-d685b47a
 
 Built by an AI agent for make.fun.
